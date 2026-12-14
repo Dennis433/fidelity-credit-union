@@ -286,13 +286,13 @@ let txs=[];
   if(dom===28)add(o,"Interest earned",8+R()*7,"s","percent");
   if(R()<0.62){const m=M[Math.floor(R()*M.length)];add(o,m[0],-(m[1]+R()*(m[2]-m[1])),"c",m[3])}
   if(R()<0.28){const m=M[Math.floor(R()*M.length)];add(o,m[0],-(m[1]+R()*(m[2]-m[1])),"c",m[3])}}
- txs.sort((x,y)=>y.d-x.d||y.id-x.id);tid=5000;bal.s=Math.round(txs.filter(x=>x.acc==="s").reduce((t,x)=>t+x.a,0)*100)/100})();
+ txs.sort((x,y)=>y.d-x.d||y.id-x.id);tid=5000;{let r=bal.c;txs.forEach(x=>{if(x.acc==="c"){x.rb=Math.round(r*100)/100;r-=x.a}})};bal.s=Math.round(txs.filter(x=>x.acc==="s").reduce((t,x)=>t+x.a,0)*100)/100})();
 const toast=m=>{const t=$("#toast");t.textContent=m;t.classList.add("on");clearTimeout(toast.h);toast.h=setTimeout(()=>t.classList.remove("on"),2600)};
 const sheet=h=>{$("#sheet").innerHTML=h;$("#bg").classList.add("on")};const closeSheet=()=>$("#bg").classList.remove("on");
 $("#bg").onclick=e=>{if(e.target.id==="bg")closeSheet()};
 document.addEventListener("keydown",e=>{if(e.key==="Escape")closeSheet()});
 const dstr=d=>d.toLocaleDateString("en-US",{month:"short",day:"numeric",year:"numeric"});
-function txRow(x){return `<button class="tx" data-tx="${x.id}">${ic(x.ic)}<div class="m"><div class="t">${x.t}</div><small>${dstr(x.d)} ${x.st==="Pending"?'<span class="tag pend">Pending</span>':""}</small></div><b class="${x.a>0?"pos":"neg"}">${x.a>0?"+":""}${fmt(x.a)}</b></button>`}
+function txRow(x){return `<button class="tx" data-tx="${x.id}">${ic(x.ic)}<div class="m"><div class="t">${x.t}</div><small>${dstr(x.d)} ${x.st==="Pending"?'<span class="tag pend">Pending</span>':""}</small></div><div style="text-align:right"><b class="${x.a>0?"pos":"neg"}">${x.a>0?"+":""}${fmt(x.a)}</b>${x.rb!==undefined?`<br><small style="color:var(--mut)">Bal ${fmt(x.rb)}</small>`:""}</div></button>`}
 function render(){
  showBal();
  $("#hide").textContent=hidden?"Show":"Hide";
