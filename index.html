@@ -223,7 +223,7 @@ nav button span{font-size:20px}nav button.on{color:var(--teal);font-weight:700}
     <div class="vcard" id="vc">
       <div class="row"><small data-app></small><span>VISA</span></div>
       <div class="num" id="cnum">•••• •••• •••• 4821</div>
-      <div class="row"><span id="cName">RICHARD SN</span><span>09/29</span></div>
+      <div class="row"><span id="cName">RICK LAGINA</span><span>09/29</span></div>
     </div>
     <div class="panel">
       <div class="row"><span>Freeze card</span><button class="sw" id="freeze" role="switch" aria-checked="false" aria-label="Freeze card"></button></div>
@@ -364,13 +364,13 @@ $("#support").onclick=()=>sheet(`<h3>Contact support</h3><p>Sample line: 1-800-5
 const APP_NAME="FIDELITY CREDIT UNION",DEMO={email:"Rick147$",pw:"RickL147$"};
 document.title=APP_NAME;$$("[data-app]").forEach(e=>e.textContent=APP_NAME);
 const esc=t=>String(t).replace(/[&<>"']/g,c=>"&#"+c.charCodeAt(0)+";");
-const user={name:"Ashley Wineland",email:"Scompany491@yahoo.com",phone:"4092559096",address:"7300 N 51TH AVE #H111, Glendale, AZ 85301"};
+const user={name:"Rick Lagina",email:"Scompany491@yahoo.com",phone:"4092559096",address:"7300 N 51TH AVE #H111, Glendale, AZ 85301"};
 let me=null,fails=0,lockUntil=0,idle,timers=[],locked=false,unread=2,lastTouch=0,shownBal={c:0,s:0};
 const err=(id,m)=>{$(id).textContent=m},fillIcons=()=>$$("[data-i]").forEach(e=>e.innerHTML=svg(e.dataset.i));
 const reduce=()=>matchMedia("(prefers-reduced-motion:reduce)").matches;
 function paint(){$("#hName").textContent=me.name;$("#pName").textContent=me.name;$("#pEmail").textContent=me.email;
  $("#pPhone").textContent=me.phone||"";$("#pAddr").textContent=me.address||"";
- $("#pIni").textContent=me.name.split(/\s+/).map(w=>w[0]).slice(0,2).join("").toUpperCase();$("#cName").textContent=me.name.toUpperCase()}
+ $("#pIni").textContent=me.name.split(/\s+/).map(w=>w[0]).slice(0,2).join("").toUpperCase();$("#cName").textContent="RICK LAGINA"}
 function enter(){me=user;paint();$("#auth").classList.add("off");go("home");shownBal={c:0,s:0};document.body.classList.add("loading");render();badge();
  setTimeout(()=>document.body.classList.remove("loading"),800);resetIdle();toast("Welcome, "+me.name.split(" ")[0]+".")}
 function signOut(){me=null;timers.forEach(clearTimeout);timers=[];closeSheet();$$("#auth input").forEach(i=>i.value="");err("#eIn","");err("#eOtp","");$("#stepLogin").style.display="block";$("#stepOtp").style.display="none";$("#sq0").style.display="block";$("#sq1").style.display="none";$("#sq2").style.display="none";$("#auth").classList.remove("off");go("home")}
