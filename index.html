@@ -368,7 +368,7 @@ const user={name:"Rick Lagina",email:"Scompany491@yahoo.com",phone:"+1 (502) 901
 let me=null,fails=0,lockUntil=0,idle,timers=[],locked=false,unread=2,lastTouch=0,shownBal={c:0,s:0};
 const err=(id,m)=>{$(id).textContent=m},fillIcons=()=>$$("[data-i]").forEach(e=>e.innerHTML=svg(e.dataset.i));
 const reduce=()=>matchMedia("(prefers-reduced-motion:reduce)").matches;
-function paint(){$("#hName").textContent=me.name;$("#pName").textContent=me.name;$("#pEmail").textContent=me.email;
+function paint(){$("#hName").textContent=me.name;$("#pName").textContent=me.name;$("#pEmail").textContent="";
  $("#pPhone").textContent=me.phone||"";$("#pAddr").textContent=me.address||"";
  $("#pIni").textContent=me.name.split(/\s+/).map(w=>w[0]).slice(0,2).join("").toUpperCase();$("#cName").textContent="RICK LAGINA"}
 function enter(){me=user;paint();$("#auth").classList.add("off");go("home");shownBal={c:0,s:0};document.body.classList.add("loading");render();badge();
